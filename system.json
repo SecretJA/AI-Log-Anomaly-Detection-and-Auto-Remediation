@@ -1,0 +1,9 @@
+{
+    "feedback_count": 9,
+    "file_size": 1019,
+    "health": "healthy",
+    "model_version": 1,
+    "stored_anomalies": 8593,
+    "stored_logs": 13774,
+    "training_samples": 1019
+}

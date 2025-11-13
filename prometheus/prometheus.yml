@@ -1,0 +1,64 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    monitor: 'virtual-lab'
+
+# Alertmanager configuration
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []
+
+# Load rules
+rule_files:
+  - 'rules/alerts.yml'
+
+# Scrape configurations
+scrape_configs:
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Node Exporter - Hardware metrics
+  - job_name: 'node-exporter'
+    scrape_interval: 10s
+    static_configs:
+      - targets: ['node-exporter:9100']
+        labels:
+          instance: 'lab-node'
+
+  # Blackbox Exporter - HTTP probes
+  - job_name: 'blackbox-http'
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+    static_configs:
+      - targets:
+          - http://example.com
+          - http://httpbin.org/status/200
+          - http://httpbin.org/delay/2
+          - http://httpbin.org/status/404
+          - http://httpbin.org/status/500
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox-exporter:9115
+
+  # AI Service monitoring
+  - job_name: 'ai-service'
+    static_configs:
+      - targets: ['ai-service:5000']
+        labels:
+          service: 'ai-anomaly-detection'
+
+  # Dashboard monitoring
+  - job_name: 'dashboard-ai'
+    static_configs:
+      - targets: ['dashboard-ai:5001']
+        labels:
+          service: 'ai-dashboard'

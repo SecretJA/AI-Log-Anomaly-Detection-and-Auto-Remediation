@@ -1,0 +1,50 @@
+[  51] 🚨 ANOMALY (79%) (actual normal)    | node-4 | Processing replication work for block 457761
+[  51] 🚨 ANOMALY (70%) (actual normal)    | node-5 | Datanode 104510 registered with Namenode
+[  52] ✅ NORMAL (52%) (actual normal)    | node-1 | Block report from DataNode /192.168.1.575230 - 2048 blocks
+[  52] 🚨 ANOMALY (75%) (actual anomaly)   | node-2 | ERROR: Corrupted block blk_348040 - checksum mismatch detect
+[  52] 🚨 ANOMALY (75%) (actual anomaly)   | node-3 | ERROR: Corrupted block blk_491767 - checksum mismatch detect
+[  52] 🚨 ANOMALY (58%) (actual anomaly)   | node-4 | CRITICAL: Datanode 848547 down for more than 10 minutes
+[  52] ✅ NORMAL (59%) (actual normal)    | node-5 | Received block 500496 from /192.168.1.236 successfully
+[  53] 🚨 ANOMALY (79%) (actual normal)    | node-1 | Processing replication work for block 499468
+[  53] ✅ NORMAL (59%) (actual normal)    | node-2 | Received block 522525 from /192.168.1.72 successfully
+[  53] 🚨 ANOMALY (56%) (actual anomaly)   | node-3 | ERROR DataNode: Transfer of block 378673 failed - connection
+[  53] ✅ NORMAL (69%) (actual normal)    | node-4 | Received block 349277 of size 67108864 from 101
+[  53] 🚨 ANOMALY (61%) (actual normal)    | node-5 | Successfully received replicated block blk_332670
+[  54] 🚨 ANOMALY (79%) (actual normal)    | node-1 | Processing replication work for block 302275
+[  54] 🚨 ANOMALY (70%) (actual normal)    | node-2 | Datanode 533711 registered with Namenode
+[  54] ✅ NORMAL (52%) (actual normal)    | node-3 | Block report from DataNode /192.168.1.374813 - 2048 blocks
+[  54] 🚨 ANOMALY (70%) (actual normal)    | node-4 | Datanode 299789 registered with Namenode
+[  54] 🚨 ANOMALY (61%) (actual normal)    | node-5 | Successfully received replicated block blk_454982
+[  55] ✅ NORMAL (68%) (actual normal)    | node-1 | Received block 916096 of size 67108864 from 174
+[  55] 🚨 ANOMALY (56%) (actual anomaly)   | node-2 | ERROR DataNode: Transfer of block 515847 failed - connection
+[  55] 🚨 ANOMALY (69%) (actual normal)    | node-3 | Sent block blk_220946 to /192.168.1.100:50010
+[  55] 🚨 ANOMALY (57%) (actual anomaly)   | node-4 | FATAL: Namenode exiting - Out of memory (599832MB used)
+[  55] 🚨 ANOMALY (75%) (actual anomaly)   | node-5 | ERROR: Corrupted block blk_339078 - checksum mismatch detect
+[  56] ✅ NORMAL (55%) (actual normal)    | node-1 | FSNamesystem initialized - 469463 datanodes available
+[  56] 🚨 ANOMALY (70%) (actual normal)    | node-2 | Datanode 162266 registered with Namenode
+[  56] 🚨 ANOMALY (55%) (actual normal)    | node-3 | Block report contains 194904 blocks of size 67108864
+[  56] ✅ NORMAL (72%) (actual normal)    | node-4 | Heartbeat received from DataNode /10.0.0.657088
+[  56] 🚨 ANOMALY (61%) (actual normal)    | node-5 | Successfully received replicated block blk_723932
+[  57] 🚨 ANOMALY (57%) (actual anomaly)   | node-1 | FATAL: Namenode exiting - Out of memory (231800MB used)
+[  57] 🚨 ANOMALY (75%) (actual anomaly)   | node-2 | ERROR: Corrupted block blk_920809 - checksum mismatch detect
+[  57] 🚨 ANOMALY (56%) (actual anomaly)   | node-3 | ERROR DataNode: Transfer of block 179271 failed - connection
+[  57] ✅ NORMAL (59%) (actual normal)    | node-4 | Received block 706149 from /192.168.1.76 successfully
+[  57] 🚨 ANOMALY (63%) (actual anomaly)   | node-5 | FATAL NameNode: Error reading transaction log - corrupted fi
+[  58] 🚨 ANOMALY (70%) (actual normal)    | node-1 | Datanode 704158 registered with Namenode
+[  58] ✅ NORMAL (55%) (actual normal)    | node-2 | FSNamesystem initialized - 482809 datanodes available
+[  58] 🚨 ANOMALY (63%) (actual anomaly)   | node-3 | FATAL NameNode: Error reading transaction log - corrupted fi
+[  58] 🚨 ANOMALY (69%) (actual normal)    | node-4 | Sent block blk_487844 to /192.168.1.100:50010
+[  58] ✅ NORMAL (59%) (actual normal)    | node-5 | Received block 873097 from /192.168.1.104 successfully
+[  59] 🚨 ANOMALY (61%) (actual normal)    | node-1 | Successfully received replicated block blk_160809
+[  59] 🚨 ANOMALY (69%) (actual normal)    | node-2 | Sent block blk_836808 to /192.168.1.100:50010
+[  59] 🚨 ANOMALY (61%) (actual normal)    | node-3 | Successfully received replicated block blk_630126
+[  59] 🚨 ANOMALY (55%) (actual normal)    | node-4 | Block report contains 701778 blocks of size 67108864
+[  59] 🚨 ANOMALY (75%) (actual anomaly)   | node-5 | ERROR: Corrupted block blk_924103 - checksum mismatch detect
+[  60] ✅ NORMAL (52%) (actual normal)    | node-1 | Block report from DataNode /192.168.1.884912 - 2048 blocks
+[  60] 🚨 ANOMALY (58%) (actual anomaly)   | node-2 | CRITICAL: Datanode 601678 down for more than 10 minutes
+[  60] ✅ NORMAL (55%) (actual normal)    | node-3 | FSNamesystem initialized - 689955 datanodes available
+[  60] ✅ NORMAL (60%) (actual normal)    | node-4 | Received block 205535 from /192.168.1.188 successfully
+[  60] ✅ NORMAL (69%) (actual normal)    | node-5 | Received block 575698 of size 67108864 from 43
+[  61] 🚨 ANOMALY (61%) (actual normal)    | node-1 | Successfully received replicated block blk_546116
+[  61] 🚨 ANOMALY (75%) (actual anomaly)   | node-2 | ERROR: Block 594268 under-replicated - only 176 replicas ava
+[  61] 🚨 ANOMALY (79%) (actual normal)    | node-3 | Processing replication work for block 684461

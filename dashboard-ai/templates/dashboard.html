@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Training Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+
+        .navbar {
+            background: #fff;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .navbar h1 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .navbar-status {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #34d399;
+        }
+
+        .status-dot.offline {
+            background: #ef4444;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #e1e4e8;
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .card-header h2 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .card-header button {
+            background: #f0f0f0;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .card-header button:hover {
+            background: #e0e0e0;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-box {
+            background: #f9fafb;
+            padding: 16px;
+            border-radius: 6px;
+            border: 1px solid #f0f0f0;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            margin-bottom: 12px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        button {
+            padding: 10px 16px;
+            font-size: 13px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+            flex: 1;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-success {
+            background: #10b981;
+            color: white;
+            flex: 1;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .file-input-label {
+            display: block;
+            padding: 12px;
+            background: #f9fafb;
+            border: 2px dashed #d1d5db;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 13px;
+            color: #666;
+            cursor: pointer;
+            margin-bottom: 12px;
+            transition: all 0.2s;
+        }
+
+        .file-input-label:hover {
+            background: #f3f4f6;
+            border-color: #9ca3af;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .message.success {
+            background: #d1fae5;
+            border: 1px solid #6ee7b7;
+            color: #047857;
+        }
+
+        .message.error {
+            background: #fee2e2;
+            border: 1px solid #fca5a5;
+            color: #991b1b;
+        }
+
+        .feedback-item {
+            background: #f9fafb;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            border-left: 3px solid #ef4444;
+            font-size: 12px;
+        }
+
+        .feedback-log {
+            color: #333;
+            margin-bottom: 6px;
+            font-family: 'Courier New', monospace;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .feedback-meta {
+            color: #666;
+            font-size: 11px;
+        }
+
+        .select-field {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .select-field:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>ML Training Dashboard</h1>
+        <div class="navbar-status">
+            <div class="status-item">
+                <div id="status-dot" class="status-dot"></div>
+                <span id="status-text">Service: Checking...</span>
+            </div>
+            <div class="status-item" id="model-status-item" style="display:none;">
+                <span id="model-text">Model v0</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Left: System & Prediction -->
+        <div>
+            <div class="card">
+                <div class="card-header">
+                    <h2>System Status</h2>
+                    <button onclick="refreshStatus()">Refresh</button>
+                </div>
+                
+                <div class="stat-grid">
+                    <div class="stat-box">
+                        <div class="stat-label">Model Version</div>
+                        <div class="stat-value" id="stat-version">-</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Training Samples</div>
+                        <div class="stat-value" id="stat-samples">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Feedback Reports</div>
+                        <div class="stat-value" id="stat-feedback">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">File Size</div>
+                        <div class="stat-value" id="stat-filesize">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top:24px;">
+                <div class="card-header">
+                    <h2>Test Prediction</h2>
+                </div>
+                
+                <div id="predict-message" class="message"></div>
+                
+                <textarea id="log-input" placeholder="Paste log message..." rows="4"></textarea>
+                
+                <button class="btn-primary" onclick="predictLog()">Test</button>
+                
+                <div id="predict-result" style="background: #f9fafb; padding: 12px; border-radius: 6px; font-size: 12px; display: none;">
+                    <div style="margin-bottom: 8px;">
+                        <strong>Result:</strong> <span id="result-pred">-</span>
+                    </div>
+                    <div>
+                        <strong>Confidence:</strong> <span id="result-conf">-</span>%
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Training & Feedback -->
+        <div>
+            <div class="card">
+                <div class="card-header">
+                    <h2>Upload Training Data</h2>
+                </div>
+                
+                <div id="upload-message" class="message"></div>
+                
+                <label class="file-input-label">
+                    <input type="file" id="csv-file" accept=".csv" onchange="handleFileSelect()">
+                    Select CSV file or drag here
+                </label>
+                <button class="btn-secondary" onclick="downloadTemplate()">Download Template</button>
+                
+                <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid #f0f0f0;">
+                    <button class="btn-primary" onclick="uploadTraining()">Upload & Merge</button>
+                    <button class="btn-success" onclick="trainModel()" style="margin-top: 8px;">Train Model</button>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top:24px;">
+                <div class="card-header">
+                    <h2>Report Mislabel</h2>
+                </div>
+                
+                <div id="feedback-message" class="message"></div>
+                
+                <textarea id="feedback-log" placeholder="Log message..." rows="2"></textarea>
+                
+                <div class="form-row">
+                    <select class="select-field" id="predicted-label">
+                        <option value="">Predicted as...</option>
+                        <option value="normal">Normal</option>
+                        <option value="anomaly">Anomaly</option>
+                    </select>
+                    <select class="select-field" id="correct-label">
+                        <option value="">Actually is...</option>
+                        <option value="normal">Normal</option>
+                        <option value="anomaly">Anomaly</option>
+                    </select>
+                </div>
+                
+                <textarea id="feedback-reason" placeholder="Why is this wrong?..." rows="2"></textarea>
+                
+                <button class="btn-primary" onclick="submitFeedback()" style="margin-bottom: 16px;">Submit</button>
+                
+                <div style="border-top: 1px solid #f0f0f0; padding-top: 16px;">
+                    <h3 style="font-size: 13px; margin-bottom: 12px; font-weight: 600;">Recent Reports</h3>
+                    <div id="feedback-list" style="max-height: 200px; overflow-y: auto;">
+                        <div style="color: #999; font-size: 12px;">No reports yet</div>
+                    </div>
+                    <button class="btn-success" onclick="retrainWithFeedback()" style="margin-top: 12px;">Retrain with Feedback</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API = '/api';
+
+        function refreshStatus() {
+            fetch(`${API}/system`)
+                .then(r => r.json())
+                .then(d => {
+                    document.getElementById('status-dot').className = `status-dot ${d.health !== 'healthy' ? 'offline' : ''}`;
+                    document.getElementById('status-text').textContent = `Service: ${d.health === 'healthy' ? 'Online' : 'Offline'}`;
+                    document.getElementById('stat-version').textContent = `v${d.model_version}`;
+                    document.getElementById('stat-samples').textContent = d.training_samples.toLocaleString();
+                    document.getElementById('stat-feedback').textContent = d.feedback_count;
+                    document.getElementById('stat-filesize').textContent = d.training_file_size;
+                    
+                    if (d.model_status === 'trained') {
+                        document.getElementById('model-status-item').style.display = 'flex';
+                        document.getElementById('model-text').textContent = `Model v${d.model_version} - Trained`;
+                    }
+                });
+            
+            loadFeedbackList();
+        }
+
+        function predictLog() {
+            const log = document.getElementById('log-input').value.trim();
+            if (!log) {
+                showMessage('predict-message', 'Enter a log message', 'error');
+                return;
+            }
+
+            fetch(`${API}/predict`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ log_message: log })
+            })
+            .then(r => r.json())
+            .then(d => {
+                const result = document.getElementById('predict-result');
+                document.getElementById('result-pred').textContent = d.prediction || '-';
+                document.getElementById('result-conf').textContent = Math.round((d.confidence || 0) * 100);
+                result.style.display = 'block';
+                showMessage('predict-message', `Predicted: ${d.prediction}`, 'success');
+            })
+            .catch(e => showMessage('predict-message', 'Error: ' + e.message, 'error'));
+        }
+
+        function handleFileSelect() {
+            const file = document.getElementById('csv-file').files[0];
+            if (file) {
+                showMessage('upload-message', `File selected: ${file.name}`, 'success');
+            }
+        }
+
+        function uploadTraining() {
+            const file = document.getElementById('csv-file').files[0];
+            if (!file) {
+                showMessage('upload-message', 'Select a file first', 'error');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            fetch(`${API}/upload-training`, {
+                method: 'POST',
+                body: formData
+            })
+            .then(r => r.json())
+            .then(d => {
+                if (d.error) {
+                    showMessage('upload-message', 'Error: ' + d.error, 'error');
+                } else {
+                    showMessage('upload-message', `${d.message} (Total: ${d.total})`, 'success');
+                    document.getElementById('csv-file').value = '';
+                    refreshStatus();
+                }
+            })
+            .catch(e => showMessage('upload-message', 'Error: ' + e.message, 'error'));
+        }
+
+        function trainModel() {
+            fetch(`${API}/train`, { method: 'POST' })
+                .then(r => r.json())
+                .then(d => {
+                    if (d.error) {
+                        showMessage('upload-message', 'Error: ' + d.error, 'error');
+                    } else {
+                        showMessage('upload-message', `Model trained v${d.version}`, 'success');
+                        refreshStatus();
+                    }
+                });
+        }
+
+        function submitFeedback() {
+            const log = document.getElementById('feedback-log').value.trim();
+            const pred = document.getElementById('predicted-label').value;
+            const correct = document.getElementById('correct-label').value;
+            const reason = document.getElementById('feedback-reason').value.trim();
+
+            if (!log || !pred || !correct || !reason) {
+                showMessage('feedback-message', 'Fill all fields', 'error');
+                return;
+            }
+
+            fetch(`${API}/feedback`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ log, predicted: pred, correct, reason })
+            })
+            .then(r => r.json())
+            .then(d => {
+                if (d.error) {
+                    showMessage('feedback-message', 'Error: ' + d.error, 'error');
+                } else {
+                    showMessage('feedback-message', d.message, 'success');
+                    document.getElementById('feedback-log').value = '';
+                    document.getElementById('feedback-reason').value = '';
+                    loadFeedbackList();
+                    refreshStatus();
+                }
+            });
+        }
+
+        function loadFeedbackList() {
+            fetch(`${API}/feedback/list`)
+                .then(r => r.json())
+                .then(d => {
+                    const list = document.getElementById('feedback-list');
+                    if (!d.feedback.length) {
+                        list.innerHTML = '<div style="color: #999; font-size: 12px;">No reports yet</div>';
+                        return;
+                    }
+
+                    list.innerHTML = d.feedback.slice(-5).reverse().map(f => `
+                        <div class="feedback-item">
+                            <div class="feedback-log">${f.log}</div>
+                            <div class="feedback-meta">${f.predicted} → ${f.correct}</div>
+                        </div>
+                    `).join('');
+                });
+        }
+
+        function retrainWithFeedback() {
+            if (!confirm('Retrain model with feedback?')) return;
+            
+            fetch(`${API}/retrain`, { method: 'POST' })
+                .then(r => r.json())
+                .then(d => {
+                    showMessage('feedback-message', `Model retrained v${d.version}`, 'success');
+                    refreshStatus();
+                });
+        }
+
+        function downloadTemplate() {
+            window.location.href = `${API}/download-template`;
+        }
+
+        function showMessage(id, text, type) {
+            const msg = document.getElementById(id);
+            msg.textContent = text;
+            msg.className = `message show ${type}`;
+            setTimeout(() => msg.classList.remove('show'), 5000);
+        }
+
+        refreshStatus();
+        setInterval(refreshStatus, 30000);
+    </script>
+</body>
+</html>

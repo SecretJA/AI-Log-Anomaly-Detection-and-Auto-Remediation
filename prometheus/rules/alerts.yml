@@ -1,0 +1,79 @@
+groups:
+  - name: hardware_alerts
+    interval: 30s
+    rules:
+      # CPU Usage Alert
+      - alert: HighCPUUsage
+        expr: 100 - (avg by(instance) (irate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 80
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage on {{ $labels.instance }}"
+          description: "CPU usage is above 80% (current: {{ $value | printf \"%.2f\" }}%)"
+
+      # Memory Alert
+      - alert: HighMemoryUsage
+        expr: (node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes) / node_memory_MemTotal_bytes * 100 > 85
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High memory usage on {{ $labels.instance }}"
+          description: "Memory usage is above 85% (current: {{ $value | printf \"%.2f\" }}%)"
+
+      # Disk Alert
+      - alert: HighDiskUsage
+        expr: (node_filesystem_size_bytes{fstype=~"ext4|xfs"} - node_filesystem_free_bytes{fstype=~"ext4|xfs"}) / node_filesystem_size_bytes{fstype=~"ext4|xfs"} * 100 > 85
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High disk usage on {{ $labels.instance }}"
+          description: "Disk usage is above 85% (current: {{ $value | printf \"%.2f\" }}%)"
+
+  - name: blackbox_alerts
+    interval: 30s
+    rules:
+      # HTTP Probe Failed
+      - alert: EndpointDown
+        expr: probe_success == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Endpoint {{ $labels.instance }} is down"
+          description: "HTTP probe failed for {{ $labels.instance }}"
+
+      # Slow Response
+      - alert: SlowResponse
+        expr: probe_http_duration_seconds > 3
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Slow response from {{ $labels.instance }}"
+          description: "Response time is {{ $value | printf \"%.2f\" }}s"
+
+  - name: ai_service_alerts
+    interval: 30s
+    rules:
+      # AI Service Down
+      - alert: AIServiceDown
+        expr: up{job="ai-service"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "AI Service is down"
+          description: "AI anomaly detection service is not responding"
+
+      # High Anomaly Rate
+      - alert: HighAnomalyRate
+        expr: increase(anomaly_predictions_total[5m]) / increase(total_predictions_total[5m]) > 0.5
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High anomaly detection rate"
+          description: "Anomaly rate is above 50% in the last 5 minutes"

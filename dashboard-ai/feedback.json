@@ -1,0 +1,65 @@
+[
+  {
+    "timestamp": "2025-10-27T10:01:12.057460",
+    "log": "ERROR DataNode: Transfer of block 7654321 failed",
+    "predicted": "normal",
+    "correct": "anomaly",
+    "reason": "This is an error not normal"
+  },
+  {
+    "timestamp": "2025-10-27T10:01:31.572446",
+    "log": "FATAL NameNode: Error reading transaction log",
+    "predicted": "normal",
+    "correct": "anomaly",
+    "reason": "This is error"
+  },
+  {
+    "timestamp": "2025-10-27T10:02:41.449212",
+    "log": "ERROR DataNode: Corrupted block blk_123456",
+    "predicted": "normal",
+    "correct": "anomaly",
+    "reason": "This is error"
+  },
+  {
+    "timestamp": "2025-10-27T10:03:20.134133",
+    "log": "CRITICAL: Datanode down for more than 10 minutes",
+    "predicted": "normal",
+    "correct": "anomaly",
+    "reason": "This is critical so it is error"
+  },
+  {
+    "timestamp": "2025-10-27T10:03:40.181971",
+    "log": "ERROR: Replication failed for block blk_999",
+    "predicted": "normal",
+    "correct": "anomaly",
+    "reason": "This is error"
+  },
+  {
+    "timestamp": "2025-10-27T10:04:41.990547",
+    "log": "ERROR: Cannot connect to NameNode",
+    "predicted": "normal",
+    "correct": "anomaly",
+    "reason": "cannot mean anomaly"
+  },
+  {
+    "timestamp": "2025-10-27T10:05:02.269076",
+    "log": "CRITICAL: Block under-replicated",
+    "predicted": "normal",
+    "correct": "anomaly",
+    "reason": "this is error"
+  },
+  {
+    "timestamp": "2025-10-27T10:05:17.571114",
+    "log": "ERROR: Failed to write block to disk",
+    "predicted": "normal",
+    "correct": "anomaly",
+    "reason": "error"
+  },
+  {
+    "timestamp": "2025-10-27T10:05:52.361708",
+    "log": "FATAL: Namenode exiting - Out of memory",
+    "predicted": "normal",
+    "correct": "anomaly",
+    "reason": "out of memory is error"
+  }
+]

@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+
+  node-exporter:
+    image: prom/node-exporter:latest
+    ports:
+      - "9100:9100"
+
+  blackbox-exporter:
+    image: prom/blackbox-exporter:latest
+    ports:
+      - "9115:9115"
+
+  ai-service:
+    image: virtual-lab-ai-service:latest
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/app/data:ro
+      - ./training_data:/app/training_data:rw
+      - ./model_artifacts:/app/model_artifacts:rw
+
+  dashboard-ai:
+    image: python:3.11-slim
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./dashboard-ai:/app:rw
+      - ./training_data:/app/training_data:rw
+    working_dir: /app
+    command: sh -c "pip install flask requests && python app.py"
+    depends_on:
+      - ai-service
+    environment:
+      - AI_API_URL=http://ai-service:5000
+
+volumes:
+  prometheus_data:
+  grafana_data:

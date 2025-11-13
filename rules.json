@@ -1,0 +1,93 @@
+{
+    "rules_by_category": {
+        "availability": [
+            {
+                "auto_executable": true,
+                "pattern": "Datanode down",
+                "severity": "CRITICAL",
+                "success_rate": 0.91
+            }
+        ],
+        "connectivity": [
+            {
+                "auto_executable": true,
+                "pattern": "Connection refused",
+                "severity": "MEDIUM",
+                "success_rate": 0.87
+            }
+        ],
+        "data": [
+            {
+                "auto_executable": false,
+                "pattern": "Corrupted block",
+                "severity": "MEDIUM",
+                "success_rate": 0.78
+            }
+        ],
+        "hardware": [
+            {
+                "auto_executable": true,
+                "pattern": "Disk error",
+                "severity": "HIGH",
+                "success_rate": 0.8
+            }
+        ],
+        "namenode": [
+            {
+                "auto_executable": true,
+                "pattern": "NameNode SafeMode",
+                "severity": "MEDIUM",
+                "success_rate": 0.95
+            }
+        ],
+        "network": [
+            {
+                "auto_executable": true,
+                "pattern": "Transfer.*failed.*timeout",
+                "severity": "HIGH",
+                "success_rate": 0.92
+            }
+        ],
+        "replication": [
+            {
+                "auto_executable": false,
+                "pattern": "Block under-replicated",
+                "severity": "MEDIUM",
+                "success_rate": 0.82
+            }
+        ],
+        "resource": [
+            {
+                "auto_executable": true,
+                "pattern": "Out of memory",
+                "severity": "CRITICAL",
+                "success_rate": 0.88
+            }
+        ],
+        "storage": [
+            {
+                "auto_executable": true,
+                "pattern": "Replication failed",
+                "severity": "HIGH",
+                "success_rate": 0.85
+            }
+        ],
+        "system": [
+            {
+                "auto_executable": true,
+                "pattern": "Too many open files",
+                "severity": "HIGH",
+                "success_rate": 0.89
+            }
+        ],
+        "topology": [
+            {
+                "auto_executable": false,
+                "pattern": "Rack mismatch",
+                "severity": "LOW",
+                "success_rate": 0.75
+            }
+        ]
+    },
+    "total_rules": 11
+}

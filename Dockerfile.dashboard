@@ -1,0 +1,10 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+RUN pip install flask requests
+
+COPY dashboard-ai/app.py /app/app.py
+COPY dashboard-ai/templates /app/templates/
+
+CMD ["python", "app.py"]
