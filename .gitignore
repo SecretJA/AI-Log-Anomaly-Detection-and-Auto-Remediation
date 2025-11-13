@@ -1,0 +1,37 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Local environment variables
+.env
+.env.*
+
+# Logs and runtime output
+logs/
+*.log
+*.tmp
+*.swp
+
+# Dataset and training artifacts
+data/preprocessed/
+training_data/
+dashboard-ai/training_data/
+model_artifacts/
+uploads/
+HDFS_v1.zip
+*.npz
+
+# Tooling directories
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db
